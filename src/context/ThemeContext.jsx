@@ -1,45 +1,65 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
-const ThemeContext = createContext();
+const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-const [theme, setTheme] = useState(() => {
-return localStorage.getItem("theme") || "light";
-});
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem("portfolio-theme");
 
-useEffect(() => {
-const root = document.documentElement;
+    if (savedTheme) {
+      return savedTheme;
+    }
 
-```
-if (theme === "dark") {
-  root.classList.add("dark");
-} else {
-  root.classList.remove("dark");
-}
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  });
 
-localStorage.setItem("theme", theme);
-```
+  useEffect(() => {
+    const root = document.documentElement;
 
-}, [theme]);
+    if (theme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
 
-const toggleTheme = () => {
-setTheme((current) =>
-current === "light" ? "dark" : "light"
-);
-};
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
 
-return (
-<ThemeContext.Provider
-value={{
-theme,
-toggleTheme,
-}}
->
-{children}
-</ThemeContext.Provider>
-);
+  const toggleTheme = () => {
+    setTheme((currentTheme) =>
+      currentTheme === "dark" ? "light" : "dark"
+    );
+  };
+
+  return (
+    <ThemeContext.Provider
+      value={{
+        theme,
+        setTheme,
+        toggleTheme,
+        isDark: theme === "dark",
+      }}
+    >
+      {children}
+    </ThemeContext.Provider>
+  );
 }
 
 export function useTheme() {
-return useContext(ThemeContext);
+  const context = useContext(ThemeContext);
+
+  if (!context) {
+    throw new Error(
+      "useTheme must be used inside ThemeProvider"
+    );
+  }
+
+  return context;
 }
