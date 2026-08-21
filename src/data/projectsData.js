@@ -19,6 +19,13 @@ import recolink3 from "../assets/projects/recolink/screenshot-3.png";
 import recolink4 from "../assets/projects/recolink/screenshot-4.png";
 import recolink5 from "../assets/projects/recolink/screenshot-5.png";
 
+import ssgCover from "../assets/projects/ssg/cover.png";
+import ssg1 from "../assets/projects/ssg/screenshot-1.png";
+import ssg2 from "../assets/projects/ssg/screenshot-2.png";
+import ssg3 from "../assets/projects/ssg/screenshot-3.png";
+import ssg4 from "../assets/projects/ssg/screenshot-4.png";
+import ssg5 from "../assets/projects/ssg/screenshot-5.png";
+
 export const projectsData = [
   {
     id: "etala",
@@ -26,7 +33,7 @@ export const projectsData = [
     title: "E-Tala Barangay Services Portal",
 
     tagline:
-      "A digital commrecolink platform designed to make barangay services more accessible.",
+      "A digital community platform designed to make barangay services more accessible.",
 
     category: "Web Development",
 
@@ -51,7 +58,7 @@ export const projectsData = [
 
     overview: {
       about:
-        "E-Tala is a commrecolink-oriented web application designed to centralize barangay services, information, and citizen interactions in one accessible platform.",
+        "E-Tala is a community-oriented web application designed to centralize barangay services, information, and citizen interactions in one accessible platform.",
 
       problem:
         "Traditional service requests and information distribution can require residents to physically visit offices or rely on fragmented communication channels.",
@@ -60,7 +67,7 @@ export const projectsData = [
         "System analysis, interface development, database design, and feature implementation.",
 
       solution:
-        "The platform provides a centralized digital environment where residents can access services, submit requests, and interact with important commrecolink information.",
+        "The platform provides a centralized digital environment where residents can access services, submit requests, and interact with important community information.",
     },
 
     features: [
@@ -81,10 +88,75 @@ export const projectsData = [
       "Role-based Access",
     ],
 
-    live: "#",
-
-    github: "#",
+    // 🚀 ADD YOUR VERCEL AND GITHUB LINKS HERE:
+    live: "https://e-tala-barangay.vercel.app", // Replace with your live Vercel URL
+    github: "https://github.com/darleneangel/etala_website", // Replace with your GitHub URL
   },
+
+    {
+    id: "ssg-website",
+
+    title: "Supreme Student Government - College Department",
+
+    tagline:
+      "A digital community platform designed for the Supreme Student Government - College Department as it represents the student body of the San Sebastian College Recoletos de Cavite.",
+
+    category: "Web Development",
+
+    year: "2026",
+
+    cover: ssgCover,
+
+    images: [
+      ssg1,
+      ssg2,
+      ssg3,
+      ssg4,
+      ssg5,
+    ],
+
+    technologies: [
+      "React",
+      "PHP",
+      "Tailwind CSS",
+      "MySQL",
+    ],
+
+    overview: {
+      about:
+        "The Supreme Student Government -  College Department website is a community-oriented web platform designed to centralize the announcement, information about the Student Body.",
+
+      problem:
+        "Traditional service requests and information distribution can require residents to physically visit offices or rely on fragmented communication channels.",
+
+      role:
+        "System analysis, interface development, database design, and feature implementation.",
+
+      solution:
+        "The platform provides a centralized digital environment where residents can access services, submit requests, and interact with important community information.",
+    },
+
+    features: [
+      "Events Information",
+      "Calendar Viewing",
+      "Administrative management interface",
+      "Centralized announcements",
+      "Structured database records",
+      "Responsive web interface",
+    ],
+
+    architecture: [
+      "React Frontend",
+      "MySQL Database",
+      "REST-style Communication",
+      "Responsive UI",
+    ],
+
+    // 🚀 ADD YOUR VERCEL AND GITHUB LINKS HERE:
+    live: "https://sscr-supreme-student-government.vercel.app/", // Replace with your live Vercel URL
+    github: "https://github.com/darleneangel/sebastino-raffle", // Replace with your GitHub URL
+  },
+
 
   {
     id: "uems",
@@ -147,15 +219,15 @@ export const projectsData = [
       "Cloud Backend",
     ],
 
-    live: "#",
-
-    github: "#",
+    // 🚀 ADD YOUR VERCEL AND GITHUB LINKS HERE:
+    live: "#", // Leave as "#" or add web demo link if published on Vercel
+    github: "https://github.com/darleneangel/uems_project", // Replace with your GitHub URL
   },
 
   {
     id: "recolink",
 
-    title: "Interactive recolink Game Prototypes",
+    title: "Interactive Game Prototypes",
 
     tagline:
       "Experimental game systems exploring puzzle mechanics, dialogue, and interactive storytelling.",
@@ -175,7 +247,7 @@ export const projectsData = [
     ],
 
     technologies: [
-      "recolink",
+      "Unity",
       "C#",
       "Game Logic",
       "2D Design",
@@ -183,7 +255,7 @@ export const projectsData = [
 
     overview: {
       about:
-        "A collection of recolink prototypes created to explore gameplay mechanics, custom logic systems, interactive dialogue, and player progression.",
+        "A collection of game prototypes created to explore gameplay mechanics, custom logic systems, interactive dialogue, and player progression.",
 
       problem:
         "Game mechanics often require carefully structured logic to ensure different systems interact predictably while remaining responsive to player actions.",
@@ -205,7 +277,7 @@ export const projectsData = [
     ],
 
     architecture: [
-      "recolink Engine",
+      "Unity Engine",
       "C# Scripts",
       "Game Objects",
       "Event Logic",
@@ -213,9 +285,9 @@ export const projectsData = [
       "2D Assets",
     ],
 
-    live: "#",
-
-    github: "#",
+    // 🚀 ADD YOUR VERCEL AND GITHUB LINKS HERE:
+    live: "https://your-game-demo.vercel.app", // Replace with WebGL/Vercel URL or "#"
+    github: "https://github.com/your-username/unity-game-prototypes", // Replace with your GitHub URL
   },
 ];
 

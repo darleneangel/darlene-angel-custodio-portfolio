@@ -1,269 +1,89 @@
-import { motion } from "framer-motion";
-import {
-  FaArrowUpRightFromSquare,
-  FaPlay,
-} from "react-icons/fa6";
+// src/components/projects/ProjectCard.jsx
 
-function ProjectCard({
-  project,
-  index,
-  onClick,
-}) {
+import { FaArrowUpRightFromSquare, FaGithub } from "react-icons/fa6";
+
+export default function ProjectCard({ project, onSelect }) {
+  if (!project) return null;
+
   return (
-    <motion.article
-      layout
-      initial={{
-        opacity: 0,
-        y: 20,
+    <div
+      onClick={() => onSelect?.(project)}
+      className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white p-4 antialiased transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/50 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
+      style={{
+        backfaceVisibility: "hidden",
+        transformStyle: "preserve-3d",
       }}
-      animate={{
-        opacity: 1,
-        y: 0,
-      }}
-      transition={{
-        delay: index * 0.06,
-      }}
-      whileHover={{
-        y: -6,
-      }}
-      onClick={onClick}
-      className={`
-        group
-        relative
-        cursor-pointer
-        overflow-hidden
-        rounded-3xl
-        border
-        border-zinc-200
-        bg-white
-        dark:border-zinc-800
-        dark:bg-zinc-900
-        ${
-          index === 0
-            ? "sm:col-span-2 lg:col-span-2"
-            : ""
-        }
-      `}
     >
-
-      {/* =====================================================
-          MEDIA
-      ===================================================== */}
-
-      <div
-        className={`
-          relative
-          overflow-hidden
-          bg-zinc-100
-          dark:bg-zinc-800
-          ${
-            index === 0
-              ? "aspect-[16/9]"
-              : "aspect-[4/3]"
-          }
-        `}
-      >
-
-        {/* Cover image */}
-
+      {/* THUMBNAIL CONTAINER - Fixed Aspect Ratio */}
+      <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-950">
         <img
-          src={project.cover}
+          src={project.cover || project.images?.[0]}
           alt={project.title}
-          className="
-            absolute
-            inset-0
-            h-full
-            w-full
-            object-cover
-            transition
-            duration-700
-            group-hover:scale-105
-          "
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-500 will-change-transform group-hover:scale-105"
         />
 
-        {/* Video preview */}
-
-        {project.previewVideo && (
-          <video
-            src={project.previewVideo}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="
-              absolute
-              inset-0
-              h-full
-              w-full
-              object-cover
-              opacity-0
-              transition
-              duration-500
-              group-hover:opacity-100
-            "
-            onMouseEnter={(event) => {
-              event.currentTarget.play().catch(() => {});
-            }}
-            onMouseLeave={(event) => {
-              event.currentTarget.pause();
-              event.currentTarget.currentTime = 0;
-            }}
-          />
-        )}
-
-        {/* Dark gradient */}
-
-        <div
-          className="
-            absolute
-            inset-0
-            bg-gradient-to-t
-            from-black/80
-            via-black/10
-            to-transparent
-          "
-        />
-
-        {/* Video indicator */}
-
-        {project.previewVideo && (
-          <div
-            className="
-              absolute
-              right-4
-              top-4
-              flex
-              items-center
-              gap-2
-              rounded-full
-              border
-              border-white/20
-              bg-black/30
-              px-3
-              py-1.5
-              text-[8px]
-              font-black
-              uppercase
-              tracking-widest
-              text-white
-              backdrop-blur-md
-            "
-          >
-            <FaPlay className="text-[7px]" />
-            Preview
-          </div>
-        )}
-
-        {/* Category */}
-
-        <span
-          className="
-            absolute
-            left-4
-            top-4
-            rounded-full
-            border
-            border-white/20
-            bg-black/30
-            px-3
-            py-1.5
-            text-[8px]
-            font-black
-            uppercase
-            tracking-widest
-            text-white
-            backdrop-blur-md
-          "
-        >
-          {project.category}
-        </span>
-
-        {/* Open button */}
-
-        <div
-          className="
-            absolute
-            bottom-4
-            right-4
-            flex
-            h-10
-            w-10
-            translate-y-3
-            items-center
-            justify-center
-            rounded-full
-            bg-white
-            text-zinc-950
-            opacity-0
-            shadow-xl
-            transition
-            duration-300
-            group-hover:translate-y-0
-            group-hover:opacity-100
-          "
-        >
-          <FaArrowUpRightFromSquare className="text-[10px]" />
+        {/* CATEGORY BADGE */}
+        <div className="absolute left-3 top-3 flex items-center gap-2">
+          <span className="rounded-full bg-zinc-950/80 px-2.5 py-1 text-[8px] font-black uppercase tracking-wider text-white backdrop-blur-md dark:bg-black/80">
+            {project.category}
+          </span>
         </div>
-
-        {/* Bottom project title */}
-
-        <div className="absolute bottom-0 left-0 right-0 p-5">
-
-          <p className="mb-2 text-[8px] font-black uppercase tracking-[0.25em] text-white/60">
-            {project.year}
-          </p>
-
-          <h2 className="max-w-xl text-xl font-black tracking-tight text-white sm:text-2xl">
-            {project.title}
-          </h2>
-
-          <p className="mt-1 max-w-lg text-[10px] leading-5 text-white/60">
-            {project.tagline}
-          </p>
-
-        </div>
-
       </div>
 
-      {/* =====================================================
-          BOTTOM CONTENT
-      ===================================================== */}
+      {/* CARD CONTENT - Flex Growing Container */}
+      <div className="mt-4 flex flex-1 flex-col justify-between">
+        <div className="space-y-1">
+          <h3 className="line-clamp-1 text-lg font-bold text-zinc-900 transition-colors group-hover:text-violet-500 dark:text-zinc-100">
+            {project.title}
+          </h3>
+          <p className="line-clamp-2 min-h-[2.5rem] text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+            {project.tagline}
+          </p>
+        </div>
 
-      <div className="flex items-center justify-between gap-4 px-4 py-3.5">
-
-        <div className="flex flex-wrap gap-1.5">
-
-          {project.technologies
-            ?.slice(0, 4)
-            .map((tech) => (
+        {/* TECH BADGES & EXTERNAL LINKS */}
+        <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3 dark:border-zinc-800/60">
+          <div className="flex flex-wrap gap-1.5">
+            {project.technologies?.slice(0, 3).map((tech, i) => (
               <span
-                key={tech}
-                className="
-                  rounded-md
-                  bg-zinc-100
-                  px-2
-                  py-1
-                  text-[8px]
-                  font-bold
-                  text-zinc-500
-                  dark:bg-zinc-800
-                  dark:text-zinc-400
-                "
+                key={i}
+                className="rounded-md bg-zinc-100 px-2 py-0.5 text-[8px] font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
               >
                 {tech}
               </span>
             ))}
+          </div>
 
+          <div className="flex items-center gap-2">
+            {project.github && project.github !== "#" && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-white"
+                aria-label="GitHub Repository"
+              >
+                <FaGithub className="text-sm" />
+              </a>
+            )}
+            {project.live && project.live !== "#" && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="text-zinc-400 transition-colors hover:text-violet-500"
+                aria-label="Live Demo"
+              >
+                <FaArrowUpRightFromSquare className="text-xs" />
+              </a>
+            )}
+          </div>
         </div>
-
-        <span className="shrink-0 text-[8px] font-black uppercase tracking-widest text-zinc-400">
-          View
-        </span>
-
       </div>
-
-    </motion.article>
+    </div>
   );
 }
-
-export default ProjectCard;
