@@ -8,9 +8,9 @@ export function ProjectGrid({ projects }) {
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <section className="py-12">
+    <section className="w-full px-4 py-6 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
       {/* GRID CONTAINER */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
         {projects?.map((project) => (
           <ProjectCard
             key={project.id || project.title}
@@ -20,7 +20,7 @@ export function ProjectGrid({ projects }) {
         ))}
       </div>
 
-      {/* POPUP MODAL (Renders only when selectedProject is not null) */}
+      {/* POPUP MODAL */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
