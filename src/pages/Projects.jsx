@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   FaCode,
   FaDatabase,
@@ -12,8 +12,7 @@ import { projectsData } from "../data/projectsData";
 
 import ProjectFilters from "../components/projects/ProjectFilters";
 import ProjectCarousel from "../components/projects/ProjectCarousel";
-import ProjectFeatures from "../components/projects/ProjectFeatures";
-import ProjectModal from "../components/projects/ProjectModal"; // 👈 1. IMPORT MODAL
+import ProjectModal from "../components/projects/ProjectModal";
 
 export function ProjectsHero({ projectCount = 0 }) {
   const count = String(projectCount).padStart(2, "0");
@@ -183,8 +182,7 @@ function FocusItem({ icon, number, title, text }) {
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("All");
-  const [selectedProject, setSelectedProject] = useState(projectsData[0]);
-  const [modalProject, setModalProject] = useState(null); // 👈 2. MODAL STATE VARIABLE
+  const [modalProject, setModalProject] = useState(null);
 
   // Filter projects dynamically based on category tab selection
   const filteredProjects = useMemo(() => {
@@ -193,14 +191,6 @@ export default function Projects() {
       (p) => p.category.toLowerCase() === activeFilter.toLowerCase()
     );
   }, [activeFilter]);
-
-  // Keep selected project aligned with current active filter list
-  const activeProject = useMemo(() => {
-    if (filteredProjects.includes(selectedProject)) {
-      return selectedProject;
-    }
-    return filteredProjects[0] || null;
-  }, [filteredProjects, selectedProject]);
 
   return (
     <div className="min-h-screen bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
@@ -216,32 +206,14 @@ export default function Projects() {
       </div>
 
       {/* Interactive Carousel */}
-      <div className="mt-6">
+      <div className="mt-6 pb-12">
         <ProjectCarousel
           projects={filteredProjects}
-          onProjectClick={(project) => {
-            setSelectedProject(project); // Active feature highlights
-            setModalProject(project);    // 👈 3. OPENS MODAL ON CLICK
-          }}
+          onProjectClick={(project) => setModalProject(project)}
         />
       </div>
 
-      {/* Dynamic Features Grid based on Active Selected Project */}
-      <AnimatePresence mode="wait">
-        {activeProject && (
-          <motion.div
-            key={activeProject.id}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.3 }}
-          >
-            <ProjectFeatures project={activeProject} />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* 👈 4. RENDER POPUP MODAL */}
+      {/* Popup Modal */}
       <ProjectModal
         project={modalProject}
         onClose={() => setModalProject(null)}
