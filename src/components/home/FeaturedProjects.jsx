@@ -98,7 +98,7 @@ function FeaturedProjects() {
                 <div className="mt-6 border-t border-zinc-100 pt-5 dark:border-zinc-800/80">
                   {/* Technology Chips */}
                   <div className="mb-5 flex flex-wrap gap-1.5">
-                    {project.technologies.slice(0, 4).map((tech) => (
+                    {project.tech.slice(0, 4).map((tech) => (
                       <span
                         key={tech}
                         className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
@@ -106,9 +106,9 @@ function FeaturedProjects() {
                         {tech}
                       </span>
                     ))}
-                    {project.technologies.length > 4 && (
+                    {project.tech.length > 4 && (
                       <span className="rounded-full bg-zinc-100 px-2 py-1 text-xs font-semibold text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500">
-                        +{project.technologies.length - 4}
+                        +{project.tech.length - 4}
                       </span>
                     )}
                   </div>

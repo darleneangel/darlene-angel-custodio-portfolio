@@ -1,14 +1,10 @@
 @import "tailwindcss";
 
-/* =========================================================
-   DARK MODE
-========================================================= */
-
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* =========================================================
-   ROOT
-========================================================= */
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
 
 :root {
   font-family:
@@ -19,17 +15,11 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-/* =========================================================
-   BASE
-========================================================= */
 
 html {
   scroll-behavior: auto;
@@ -45,25 +35,17 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-
-  background: #ffffff;
-  color: #18181b;
-
+  background: #faf8f9;
+  color: #2d2530;
   transition:
     background-color 250ms ease,
     color 250ms ease;
 }
 
-/* Dark mode */
-
 html.dark body {
-  background: #09090b;
-  color: #fafafa;
+  background: #0e0c0f;
+  color: #f7f3f5;
 }
-
-/* =========================================================
-   BUTTONS / LINKS
-========================================================= */
 
 button,
 a {
@@ -74,19 +56,17 @@ button {
   cursor: pointer;
 }
 
-/* =========================================================
-   TEXT SELECTION
-========================================================= */
-
 ::selection {
-  background: #c4b5fd;
-  color: #18181b;
+  background: #ebc9d7;
+  color: #2d2530;
 }
 
-/* =========================================================
-   SCROLLBAR
-========================================================= */
+html.dark ::selection {
+  background: #9f3f67;
+  color: #ffffff;
+}
 
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -96,23 +76,19 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #a1a1aa;
+  background: #d8bcc8;
   border-radius: 999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #52525b;
+  background: #3f3542;
 }
 
-/* =========================================================
-   MARQUEE
-========================================================= */
-
+/* Marquee */
 @keyframes marquee {
   from {
     transform: translateX(0);
   }
-
   to {
     transform: translateX(-50%);
   }
@@ -126,28 +102,7 @@ button {
   animation-play-state: paused;
 }
 
-/* =========================================================
-   PROJECT MODAL SWIPER
-========================================================= */
-
-.project-modal-swiper {
-  width: 100%;
-}
-
-.project-modal-swiper .swiper-pagination-bullet {
-  background: white;
-  opacity: 0.45;
-}
-
-.project-modal-swiper .swiper-pagination-bullet-active {
-  background: white;
-  opacity: 1;
-}
-
-/* =========================================================
-   HIDE SCROLLBAR
-========================================================= */
-
+/* Hide Scrollbar */
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -157,12 +112,17 @@ button {
   display: none;
 }
 
+/* Project Modal Swiper */
+.project-modal-swiper {
+  width: 100%;
+}
+
 .project-modal-swiper .swiper-button-next,
 .project-modal-swiper .swiper-button-prev {
   width: 38px;
   height: 38px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(45, 37, 48, 0.55);
   backdrop-filter: blur(10px);
 }
 
@@ -184,4 +144,5 @@ button {
   opacity: 1;
   width: 18px;
   border-radius: 999px;
+  background: #ebc9d7;
 }

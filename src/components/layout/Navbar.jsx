@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
+import portrait from "../../assets/profile/portrait.jpg";
 import {
   HiMenuAlt3,
   HiX,
@@ -56,9 +57,11 @@ function Navbar() {
                 className="group relative flex items-center gap-3.5 pl-1"
               >
                 <div className="relative">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-tr from-zinc-900 via-zinc-800 to-zinc-700 text-xs font-black tracking-wider text-white shadow-md transition-all duration-300 group-hover:scale-105 group-hover:shadow-indigo-500/20 dark:from-white dark:via-zinc-100 dark:to-zinc-300 dark:text-zinc-950">
-                    DC
-                  </div>
+                  <img
+    src={portrait}
+    alt="Darlene Angel Custodio"
+    className="h-10 w-10 rounded-full border border-[#EBC9D7] object-cover object-top dark:border-[#3F3542]"
+  />
                   {/* Status Indicator Dot */}
                   <span className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
