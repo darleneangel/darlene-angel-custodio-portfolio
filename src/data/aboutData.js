@@ -1,110 +1,211 @@
+// src/data/aboutData.js
+
+import graduationImg from "../assets/about/graduation.jpg";
+import honorsImg from "../assets/about/honors.jpg";
+import leadershipSsgImg from "../assets/about/leadership-ssg.jpg";
+import leadershipJpcsImg from "../assets/about/leadership-jpcs.jpg";
+import researchIsrcImg from "../assets/about/research-isrc.jpg";
+import womenInTechImg from "../assets/about/women-in-tech.jpg";
+
 export const skillCategories = [
   {
     id: "web",
     label: "Web Development",
-    emoji: "⌘",
+    emoji: "💻",
     description:
-      "Building responsive interfaces and practical web applications with modern frontend and backend technologies.",
+      "Building responsive, minimalist, and editorial web applications and portals.",
     skills: [
       {
         name: "React.js",
-        level: 85,
-        description: "Component-based UI development",
+        level: 90,
+        description:
+          "Component-driven SPAs, hooks, routing, and interactive UI state.",
       },
       {
         name: "Tailwind CSS",
-        level: 90,
-        description: "Responsive and utility-first styling",
+        level: 92,
+        description:
+          "Responsive layouts, custom design tokens, and dark-mode theming.",
+      },
+      {
+        name: "JavaScript / HTML / CSS",
+        level: 88,
+        description:
+          "Core web fundamentals, DOM handling, and vanilla CSS styling.",
       },
       {
         name: "PHP",
-        level: 75,
-        description: "Backend and web application development",
-      },
-      {
-        name: "Relational Databases",
-        level: 80,
-        description: "Database design and SQL workflows",
+        level: 78,
+        description:
+          "Backend scripting and server-side integration for web systems.",
       },
     ],
   },
-
   {
     id: "data",
-    label: "Data & Business Analysis",
-    emoji: "◈",
+    label: "Data & Backend",
+    emoji: "📊",
     description:
-      "Turning requirements, workflows, and structured information into practical system and business solutions.",
+      "Managing databases, APIs, and exploratory data analysis workflows.",
     skills: [
       {
-        name: "Database Optimization",
-        level: 78,
-        description: "Structuring and improving data workflows",
-      },
-      {
-        name: "System Architecture",
-        level: 75,
-        description: "Planning application structure and components",
-      },
-      {
-        name: "Workflow Documentation",
+        name: "Python (pandas, seaborn, matplotlib)",
         level: 85,
-        description: "Mapping requirements and processes",
+        description:
+          "Data cleaning, analysis, visualization, and FastAPI scripting.",
       },
       {
-        name: "Problem Analysis",
-        level: 88,
-        description: "Breaking complex problems into practical solutions",
+        name: "PostgreSQL & MySQL",
+        level: 84,
+        description:
+          "Relational schema design, queries, pgvector, and SQLite.",
+      },
+      {
+        name: "Supabase",
+        level: 86,
+        description:
+          "Auth, real-time databases, storage, and backend integration.",
+      },
+      {
+        name: "Flutter & Dart",
+        level: 80,
+        description:
+          "Cross-platform mobile and web interfaces for civic and campus apps.",
       },
     ],
   },
-
   {
-    id: "interactive",
-    label: "Game & Interactive Development",
-    emoji: "◉",
+    id: "design",
+    label: "Design & Tools",
+    emoji: "🎨",
     description:
-      "Creating interactive experiences through game logic, custom mechanics, and structured programming.",
+      "Turning ideas into polished interfaces, prototypes, and digital content.",
     skills: [
       {
-        name: "Unity Engine",
-        level: 72,
-        description: "2D interactive development",
+        name: "Figma & Google Stitch",
+        level: 85,
+        description:
+          "UI wireframing, color systems, and interactive prototyping.",
       },
       {
-        name: "C# Scripting",
-        level: 75,
-        description: "Gameplay logic and custom mechanics",
+        name: "Git & GitHub",
+        level: 88,
+        description:
+          "Version control, branching, collaboration, and deployment workflows.",
       },
       {
-        name: "Game Logic",
-        level: 78,
-        description: "State systems and interaction design",
+        name: "Copywriting",
+        level: 86,
+        description:
+          "Clear editorial copy, documentation, and organizational reports.",
+      },
+      {
+        name: "Video Editing",
+        level: 80,
+        description:
+          "Visual storytelling and content editing for campus and creative projects.",
       },
     ],
   },
 ];
 
-export const education = {
-  degree: "Bachelor of Science in Information Technology",
-  school: "San Sebastian College – Recoletos de Cavite",
-  description:
-    "Built a foundation across software development, databases, systems analysis, mobile development, web technologies, and information systems.",
-};
+export const gallerySlides = [
 
-export const leadership = {
-  position: "SSG College Department Secretary",
-  organization: "Supreme Student Government",
-  period: "2025 – 2026",
-  description:
-    "Contributed to student leadership, organizational coordination, documentation, communication, and event-related initiatives.",
-};
+{
+    src: womenInTechImg,
+    tag: "Tech Community",
+    title: "Women in Tech – Cambridge University Press & Assessment Hackathon/Ideathon",
+    caption:
+      "Participating in a collaborative hackathon/ideathon event focused on technology and innovation.",
+  },
+  
+  {
+    src: leadershipSsgImg,
+    tag: "Leadership",
+    title: "Supreme Student Government",
+    caption:
+      "Serving as VP for External Affairs and former Secretary of the College SSG.",
+  },
+  {
+    src: leadershipJpcsImg,
+    tag: "Tech Community",
+    title: "Junior Philippine Computer Society",
+    caption:
+      "Organizing IT Days seminars and representing BSIT students at SSCRdC.",
+  },
+  {
+    src: researchIsrcImg,
+    tag: "Research",
+    title: "22nd International Students' Research Conference",
+    caption:
+      "Presenting our ICT productivity tool literacy study at the University of Latvia.",
+  },
+];
+
+export const leadershipTimeline = [
+  {
+    role: "Vice President for External Affairs",
+    org: "Supreme Student Government (SSCRdC)",
+    period: "2026 – Present",
+  },
+  {
+    role: "Hackathon / Ideathon Participant",
+    org: "Women in Tech – Cambridge University Press & Assessment, Makati City",
+    period: "March 2026",
+  },
+  {
+    role: "Secretary",
+    org: "Supreme Student Government (SSCRdC)",
+    period: "2025 – 2026",
+  },
+  {
+    role: "Vice President for External Affairs",
+    org: "Junior Philippine Computer Society (JPCS)",
+    period: "2024 – 2025",
+  },
+  {
+    role: "1st Year Representative",
+    org: "Junior Philippine Computer Society (JPCS)",
+    period: "2023 – 2024",
+  },
+  {
+    role: "Member",
+    org: "Robotics Club (SSCRdC)",
+    period: "College",
+  },
+];
+
+export const experienceItems = [
+  {
+    role: "English as a Second Language (ESL) Teacher",
+    type: "Teaching & Communication",
+    description:
+      "Delivered structured English lessons focused on grammar, pronunciation, and conversational fluency while adapting instruction to individual student goals.",
+  },
+  {
+    role: "Full-Stack & Student Project Developer",
+    type: "Web, Mobile & Data",
+    description:
+      "Designed and built academic and civic systems including KAISA, UEMSSP, E-TALA, RecoLink, and the SSG Official Portal using React, Flutter, PHP, Python, and SQL.",
+  },
+];
 
 export const currentlyExploring = [
-  "Modern React Development",
-  "Data Analytics",
-  "Business Analysis",
-  "UI/UX Design",
-  "System Architecture",
-  "Product Thinking",
+  "Data Analytics & Visualization",
+  "Machine Learning Fundamentals",
+  "UI/UX Design Systems",
+  "Cloud Deployment & CI/CD",
+  "API Design & FastAPI",
+  "Advanced SQL & pgvector",
+];
+
+export const resumeHighlights = [
+  "Data Analysis",
+  "Web Design & Development",
+  "Copywriting",
+  "Video Editing",
+  "Git & GitHub",
+  "Figma & Google Stitch",
+  "PostgreSQL & MySQL",
+  "Python (pandas, seaborn, matplotlib)",
 ];

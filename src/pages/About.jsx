@@ -1,6 +1,7 @@
 // src/pages/About.jsx
 
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   FaArrowRight,
   FaGraduationCap,
@@ -8,56 +9,52 @@ import {
   FaCode,
   FaLightbulb,
   FaGlobe,
+  FaBriefcase,
+  FaChevronLeft,
+  FaChevronRight,
+  FaImages,
+  FaLaptopCode,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { useState } from "react";
 
 import PageLayout from "../components/layout/PageLayout";
-
 import {
   skillCategories,
   currentlyExploring,
+  gallerySlides,
+  leadershipTimeline,
+  experienceItems,
+  resumeHighlights,
 } from "../data/aboutData";
-
-const leadershipTimeline = [
-  {
-    role: "Vice President for External Affairs",
-    org: "Supreme Student Government (SSCRdC)",
-    period: "2026 – Present",
-  },
-  {
-    role: "Hackathon / Ideathon Participant",
-    org: "Women in Tech – Cambridge University Press & Assessment, Makati City",
-    period: "March 2026",
-  },
-  {
-    role: "Secretary",
-    org: "Supreme Student Government (SSCRdC)",
-    period: "2025 – 2026",
-  },
-  {
-    role: "Vice President for External Affairs",
-    org: "Junior Philippine Computer Society (JPCS)",
-    period: "2024 – 2025",
-  },
-  {
-    role: "1st Year Representative",
-    org: "Junior Philippine Computer Society (JPCS)",
-    period: "2023 – 2024",
-  },
-];
 
 function About() {
   const [activeCategory, setActiveCategory] = useState("web");
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   const activeSkills = skillCategories.find(
     (category) => category.id === activeCategory
   );
 
+  const nextSlide = () =>
+    setCurrentSlide((prev) => (prev + 1) % gallerySlides.length);
+
+  const prevSlide = () =>
+    setCurrentSlide(
+      (prev) => (prev - 1 + gallerySlides.length) % gallerySlides.length
+    );
+
+  // Auto-advance carousel every 4.5s unless hovered
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(nextSlide, 4500);
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
   return (
     <PageLayout>
       <main className="overflow-hidden bg-[#FAF8F9] text-[#2D2530] dark:bg-[#0E0C0F] dark:text-[#F7F3F5]">
-        {/* HERO — CLEAN & CENTERED (NO IMAGE) */}
+        {/* HERO — CLEAN & CENTERED */}
         <section className="relative px-6 pb-20 pt-36 sm:pt-44 lg:px-8">
           <div className="pointer-events-none absolute inset-0">
             <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#EBC9D7]/35 blur-3xl dark:bg-[#9F3F67]/15" />
@@ -85,11 +82,28 @@ function About() {
               </h1>
 
               <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#6B6268] sm:text-lg dark:text-zinc-400">
-                I'm <strong className="font-semibold text-[#2D2530] dark:text-white">Darlene Angel L. Custodio</strong>,
-                an Information Technology student and developer seeking an IT
-                internship to apply technical knowledge, strengthen
-                problem-solving skills, and contribute to innovative solutions.
+                I'm{" "}
+                <strong className="font-semibold text-[#2D2530] dark:text-white">
+                  Darlene Angel L. Custodio
+                </strong>
+                , a BS Information Technology student and aspiring Data Analyst
+                with a strong academic record, leadership experience, and a
+                background in ESL teaching. Seeking an IT internship to apply
+                technical knowledge, strengthen problem-solving skills, and
+                contribute to innovative solutions.
               </p>
+
+              {/* Quick Resume Tags */}
+              <div className="mt-7 flex flex-wrap justify-center gap-2">
+                {resumeHighlights.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[#EBC9D7] bg-white px-3.5 py-1 text-xs font-semibold text-[#6B6268] dark:border-[#2A242D] dark:bg-[#171419] dark:text-zinc-300"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </motion.div>
           </div>
         </section>
@@ -101,26 +115,147 @@ function About() {
               <p className="text-xs uppercase tracking-[0.2em] text-[#EBC9D7]/70">
                 Honors
               </p>
-              <p className="mt-2 text-xl font-black">Summa Cum Laude Candidate</p>
+              <p className="mt-2 text-xl font-black">
+                Summa Cum Laude Candidate
+              </p>
+              <p className="mt-1 text-xs text-zinc-400">
+                Dean's Lister • Highest GPA: 1.04 (1.23 GWA)
+              </p>
             </div>
 
             <div className="border-b border-white/10 px-6 py-8 sm:border-b-0 sm:border-r">
               <p className="text-xs uppercase tracking-[0.2em] text-[#EBC9D7]/70">
                 Leadership
               </p>
-              <p className="mt-2 text-xl font-black">SSG VP for External Affairs</p>
+              <p className="mt-2 text-xl font-black">
+                SSG VP for External Affairs
+              </p>
+              <p className="mt-1 text-xs text-zinc-400">
+                Former SSG Secretary & JPCS Officer
+              </p>
             </div>
 
             <div className="px-6 py-8">
               <p className="text-xs uppercase tracking-[0.2em] text-[#EBC9D7]/70">
-                Research
+                Research & Events
               </p>
-              <p className="mt-2 text-xl font-black">22nd ISRC • Univ. of Latvia</p>
+              <p className="mt-2 text-xl font-black">
+                22nd ISRC • Women in Tech
+              </p>
+              <p className="mt-1 text-xs text-zinc-400">
+                Univ. of Latvia & Cambridge Hackathon
+              </p>
             </div>
           </div>
         </section>
 
-        {/* EDUCATION + RESEARCH */}
+        {/* COMPACT PHOTO CAROUSEL — GRADUATION, HONORS & LEADERSHIP */}
+        {gallerySlides.length > 0 && (
+  <section className="px-6 pt-16 lg:px-8">
+    <div className="mx-auto max-w-7xl">
+      <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+        {/* Left: Compact Image Carousel */}
+        <div
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className="relative overflow-hidden rounded-[1.5rem] border border-[#EBC9D7] bg-white shadow-md dark:border-[#2A242D] dark:bg-[#171419]"
+        >
+          <div className="relative aspect-[16/10] max-h-[340px] w-full overflow-hidden bg-[#2D2530]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentSlide}
+                initial={{ opacity: 0, scale: 1.03 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.45 }}
+                className="absolute inset-0"
+              >
+                <img
+                  src={gallerySlides[currentSlide].src}
+                  alt={gallerySlides[currentSlide].title}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E0C0F]/80 via-[#0E0C0F]/15 to-transparent" />
+
+                <div className="absolute bottom-0 left-0 right-0 p-4 text-white sm:p-5">
+                  <span className="inline-block rounded-full bg-[#9F3F67]/90 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider backdrop-blur-sm">
+                    {gallerySlides[currentSlide].tag}
+                  </span>
+                  <h3 className="mt-1 text-base font-black tracking-tight sm:text-lg">
+                    {gallerySlides[currentSlide].title}
+                  </h3>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Controls & Dots */}
+          <div className="flex items-center justify-between bg-white px-4 py-2.5 dark:bg-[#171419]">
+            <div className="flex items-center gap-1.5">
+              {gallerySlides.map((slide, idx) => (
+                <button
+                  key={slide.title}
+                  type="button"
+                  onClick={() => setCurrentSlide(idx)}
+                  aria-label={`View slide ${idx + 1}: ${slide.title}`}
+                  className={`h-1.5 rounded-full transition-all ${
+                    idx === currentSlide
+                      ? "w-6 bg-[#9F3F67] dark:bg-[#E57BA3]"
+                      : "w-1.5 bg-[#EBC9D7] hover:bg-[#C85C88] dark:bg-[#3F3542]"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={prevSlide}
+                aria-label="Previous photo"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-[#EBC9D7] bg-white text-[#2D2530] transition hover:border-[#9F3F67] hover:bg-[#9F3F67] hover:text-white dark:border-[#3F3542] dark:bg-[#171419] dark:text-white dark:hover:bg-[#E57BA3] dark:hover:text-[#0E0C0F]"
+              >
+                <FaChevronLeft className="text-[9px]" />
+              </button>
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="Next photo"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-[#EBC9D7] bg-white text-[#2D2530] transition hover:border-[#9F3F67] hover:bg-[#9F3F67] hover:text-white dark:border-[#3F3542] dark:bg-[#171419] dark:text-white dark:hover:bg-[#E57BA3] dark:hover:text-[#0E0C0F]"
+              >
+                <FaChevronRight className="text-[9px]" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Highlights Copy & Active Slide Caption */}
+        <div>
+          <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#9F3F67] dark:text-[#E57BA3]">
+            <FaImages />
+            Moments & Milestones
+          </div>
+
+          <h2 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
+            Highlights{" "}
+            <span className="font-serif font-normal italic text-[#9F3F67] dark:text-[#E57BA3]">
+              Gallery.
+            </span>
+          </h2>
+
+          <p className="mt-3 text-sm leading-7 text-[#6B6268] dark:text-zinc-400">
+            {gallerySlides[currentSlide].caption}
+          </p>
+
+          <p className="mt-4 text-xs font-semibold text-[#9F3F67] dark:text-[#E57BA3]">
+            Slide {currentSlide + 1} of {gallerySlides.length}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+        {/* EDUCATION + RESEARCH + WOMEN IN TECH */}
         <section className="px-6 py-20 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <div className="mb-10">
@@ -128,11 +263,11 @@ function About() {
                 Background
               </p>
               <h2 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
-                Education & Research.
+                Education, Research & Tech Events.
               </h2>
             </div>
 
-            <div className="grid items-stretch gap-5 lg:grid-cols-2">
+            <div className="grid items-stretch gap-5 lg:grid-cols-3">
               {/* Education */}
               <motion.div
                 whileHover={{ y: -4 }}
@@ -155,20 +290,32 @@ function About() {
                     San Sebastian College – Recoletos de Cavite
                   </h3>
                   <p className="mt-1 text-sm text-[#6B6268] dark:text-zinc-400">
-                    BS in Information Technology • Dean's Lister (A.Y. 2023–2026) • Candidate for Summa Cum Laude
+                    BS in Information Technology • Dean's Lister (A.Y. 2023–2026)
+                    • Highest GPA: 1.04 • Candidate for Summa Cum Laude
                   </p>
                 </div>
 
-                <div className="mt-6 border-t border-[#EBC9D7]/60 pt-5 dark:border-[#2A242D]">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6B6268] dark:text-zinc-400">
-                    2021 – 2023
-                  </p>
-                  <p className="mt-1 text-sm font-bold">
-                    Cavite National High School – Senior High School (STEM)
-                  </p>
-                  <p className="mt-1 text-xs text-[#6B6268] dark:text-zinc-400">
-                    With Highest Honor (2021–2022) • With High Honor (2022–2023)
-                  </p>
+                <div className="mt-6 space-y-4 border-t border-[#EBC9D7]/60 pt-5 dark:border-[#2A242D]">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6B6268] dark:text-zinc-400">
+                      2021 – 2023
+                    </p>
+                    <p className="mt-1 text-sm font-bold">
+                      Cavite National High School – Senior High School (STEM)
+                    </p>
+                    <p className="mt-1 text-xs text-[#6B6268] dark:text-zinc-400">
+                      With Highest Honor (2021–2022) • With High Honor (2022–2023)
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6B6268] dark:text-zinc-400">
+                      Elementary
+                    </p>
+                    <p className="mt-1 text-xs text-[#6B6268] dark:text-zinc-400">
+                      Graduated as Class Salutatorian
+                    </p>
+                  </div>
                 </div>
               </motion.div>
 
@@ -196,9 +343,11 @@ function About() {
                   <p className="mt-3 text-sm leading-relaxed text-[#6B6268] dark:text-zinc-400">
                     Co-author of{" "}
                     <em className="font-medium text-[#2D2530] dark:text-zinc-200">
-                      "Assessment on Information and Communication Technology (ICT) Productivity Tool Literacy of TVL Track Students"
+                      "Assessment on Information and Communication Technology
+                      (ICT) Productivity Tool Literacy of TVL Track Students"
                     </em>
-                    . Presented online at the University of Latvia (Riga, Latvia).
+                    . Presented online at the University of Latvia (Riga,
+                    Latvia).
                   </p>
                 </div>
 
@@ -206,6 +355,74 @@ function About() {
                   Hosted by University of Latvia • Riga, Latvia
                 </div>
               </motion.div>
+
+              {/* Women in Tech Spotlight */}
+              <motion.div
+                whileHover={{ y: -4 }}
+                className="flex h-full flex-col justify-between rounded-[2rem] border border-[#EBC9D7] bg-white p-7 shadow-sm dark:border-[#2A242D] dark:bg-[#171419]"
+              >
+                <div>
+                  <div className="flex items-start justify-between">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FDF0F5] text-[#9F3F67] dark:bg-[#231B24] dark:text-[#E57BA3]">
+                      <FaLaptopCode className="text-xl" />
+                    </div>
+                    <span className="font-serif text-4xl italic text-[#EBC9D7] dark:text-[#2A242D]">
+                      03
+                    </span>
+                  </div>
+
+                  <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-[#9F3F67] dark:text-[#E57BA3]">
+                    March 2026 • Hackathon / Ideathon
+                  </p>
+                  <h3 className="mt-2 text-xl font-black">Women in Tech</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#6B6268] dark:text-zinc-400">
+                    Participated in the{" "}
+                    <strong className="font-semibold text-[#2D2530] dark:text-zinc-200">
+                      Women in Tech
+                    </strong>{" "}
+                    hackathon/ideathon hosted by Cambridge University Press
+                    & Assessment, collaborating on innovative ideas and
+                    problem-solving in technology.
+                  </p>
+                </div>
+
+                <div className="mt-6 border-t border-[#EBC9D7]/60 pt-5 text-xs font-semibold text-[#9F3F67] dark:border-[#2A242D] dark:text-[#E57BA3]">
+                  Cambridge University Press & Assessment • Makati City
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* EXPERIENCE */}
+        <section className="px-6 pb-20 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-10 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FDF0F5] text-[#9F3F67] dark:bg-[#231B24] dark:text-[#E57BA3]">
+                <FaBriefcase />
+              </div>
+              <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
+                Experience.
+              </h2>
+            </div>
+
+            <div className="grid items-stretch gap-5 md:grid-cols-2">
+              {experienceItems.map((exp) => (
+                <div
+                  key={exp.role}
+                  className="flex h-full flex-col justify-between rounded-[1.75rem] border border-[#EBC9D7] bg-white p-6 shadow-sm dark:border-[#2A242D] dark:bg-[#171419]"
+                >
+                  <div>
+                    <span className="inline-block rounded-full bg-[#FDF0F5] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#9F3F67] dark:bg-[#231B24] dark:text-[#E57BA3]">
+                      {exp.type}
+                    </span>
+                    <h3 className="mt-4 text-lg font-black">{exp.role}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#6B6268] dark:text-zinc-400">
+                      {exp.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -226,7 +443,7 @@ function About() {
               {leadershipTimeline.map((item, index) => (
                 <div
                   key={index}
-                  className="flex h-full min-h-[150px] flex-col justify-between rounded-[1.5rem] border border-[#EBC9D7] bg-white p-5 shadow-sm dark:border-[#2A242D] dark:bg-[#171419]"
+                  className="flex h-full min-h-[140px] flex-col justify-between rounded-[1.5rem] border border-[#EBC9D7] bg-white p-5 shadow-sm dark:border-[#2A242D] dark:bg-[#171419]"
                 >
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#9F3F67] dark:text-[#E57BA3]">
