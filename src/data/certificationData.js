@@ -8,10 +8,12 @@ import copilotImg from "../assets/certificates/copilot-m365.jpg";
 import phGameDevImg from "../assets/certificates/ph-game-dev.jpg";
 import arVrImg from "../assets/certificates/ar-vr-gaming.jpg";
 import internshipImg from "../assets/certificates/internship-platform.jpg";
+import womenInTechImg from "../assets/certificates/women-in-tech.jpg";
 
 export const certificationFilters = [
   "All",
   "Cisco",
+  "Hackathons",
   "IT Days 2025",
   "2024 Seminars",
 ];
@@ -265,6 +267,6 @@ export const certificatesData = [
     category: "Hackathons",
     description:
       "Participated in the Women in Tech hackathon, applying technical skills to solve real-world problems.",
-    file: "women-in-tech.jpg",
+    file: womenInTechImg,
   },
 ];

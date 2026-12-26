@@ -1,23 +1,20 @@
+// src/components/projects/ProjectsHero.jsx
+
 import { motion } from "framer-motion";
-import {
-  FaArrowDown,
-  FaCode,
-  FaDatabase,
-  FaMobileAlt,
-} from "react-icons/fa";
+import { FaArrowDown, FaCode } from "react-icons/fa";
 
 function ProjectsHero({ projectCount = 0 }) {
   return (
-    <section className="relative overflow-hidden px-5 pb-10 pt-28 sm:px-8 sm:pb-14 lg:px-12">
+    <section className="relative overflow-hidden bg-[#FAF8F9] px-5 pb-10 pt-28 dark:bg-[#0E0C0F] sm:px-8 sm:pb-14 lg:px-12">
       {/* Background Decorations */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        {/* Violet glow */}
-        <div className="absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full bg-violet-500/10 blur-3xl" />
+        {/* Blush glow */}
+        <div className="absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full bg-[#EBC9D7]/40 blur-3xl dark:bg-[#9F3F67]/15" />
 
-        {/* Cyan glow */}
-        <div className="absolute -bottom-40 left-1/3 h-[350px] w-[350px] rounded-full bg-cyan-400/5 blur-3xl" />
+        {/* Rose glow */}
+        <div className="absolute -bottom-40 left-1/3 h-[350px] w-[350px] rounded-full bg-[#C85C88]/20 blur-3xl dark:bg-[#C85C88]/10" />
 
-        {/* Grid */}
+        {/* Subtle Grid */}
         <div
           className="absolute inset-0 opacity-[0.035] dark:opacity-[0.025]"
           style={{
@@ -40,20 +37,20 @@ function ProjectsHero({ projectCount = 0 }) {
         >
           <div className="flex items-center gap-3">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-50" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-violet-500" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C85C88] opacity-50" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#9F3F67] dark:bg-[#E57BA3]" />
             </span>
 
-            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500 dark:text-zinc-400">
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#6B6268] dark:text-zinc-400">
               Selected Work
             </span>
 
-            <span className="rounded-full bg-violet-500/10 px-2.5 py-1 text-[9px] font-black text-violet-600 dark:text-violet-400">
+            <span className="rounded-full bg-[#FDF0F5] px-2.5 py-1 text-[9px] font-black text-[#9F3F67] dark:bg-[#231B24] dark:text-[#E57BA3]">
               {String(projectCount).padStart(2, "0")}
             </span>
           </div>
 
-          <div className="hidden rounded-full border border-zinc-200 bg-white/70 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest text-zinc-400 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/70 sm:block">
+          <div className="hidden rounded-full border border-[#EBC9D7] bg-white/80 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest text-[#6B6268] backdrop-blur-md dark:border-[#3F3542] dark:bg-[#171419]/80 dark:text-zinc-400 sm:block">
             Portfolio Archive
           </div>
         </motion.div>
@@ -71,60 +68,41 @@ function ProjectsHero({ projectCount = 0 }) {
           >
             {/* Small label */}
             <div className="mb-5 flex items-center gap-2">
-              <span className="rounded-full bg-violet-500 px-2.5 py-1 text-[8px] font-black uppercase tracking-widest text-white">
+              <span className="rounded-full bg-[#9F3F67] px-2.5 py-1 text-[8px] font-black uppercase tracking-widest text-white dark:bg-[#E57BA3] dark:text-[#0E0C0F]">
                 01
               </span>
 
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-zinc-400">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#6B6268] dark:text-zinc-400">
                 The work behind the code
               </span>
             </div>
 
             {/* Heading */}
-            <h1 className="
-  max-w-5xl
-  text-[4.5rem]
-  font-black
-  leading-[0.82]
-  tracking-[-0.075em]
-  text-zinc-950
-  sm:text-7xl
-  md:text-8xl
-  lg:text-[7rem]
-  xl:text-[7.8rem]
-  dark:text-white
-">
+            <h1 className="max-w-5xl text-[4.5rem] font-black leading-[0.82] tracking-[-0.075em] text-[#2D2530] dark:text-[#F7F3F5] sm:text-7xl md:text-8xl lg:text-[7rem] xl:text-[7.8rem]">
               Things
-
-              <span className="block text-zinc-200 dark:text-zinc-800">
+              <span className="block font-serif font-normal italic tracking-normal text-[#EBC9D7] dark:text-[#3F3542]">
                 I've
               </span>
-
               <span className="relative inline-block">
                 built
-
                 <motion.span
                   initial={{ width: 0 }}
                   animate={{ width: "100%" }}
-                  transition={{
-                    delay: 0.8,
-                    duration: 0.8,
-                  }}
-                  className="absolute bottom-[-3px] left-0 h-2 rounded-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-cyan-400 sm:h-2.5"
+                  transition={{ delay: 0.8, duration: 0.8 }}
+                  className="absolute bottom-[-3px] left-0 h-2 rounded-full bg-gradient-to-r from-[#9F3F67] via-[#C85C88] to-[#EBC9D7] sm:h-2.5"
                 />
               </span>
-
-              <span className="text-violet-500">.</span>
+              <span className="text-[#9F3F67] dark:text-[#E57BA3]">.</span>
             </h1>
 
             {/* Description */}
             <div className="mt-8 flex max-w-2xl gap-4">
-              <span className="mt-2 hidden h-10 w-1 rounded-full bg-violet-500 sm:block" />
+              <span className="mt-2 hidden h-10 w-1 rounded-full bg-[#9F3F67] dark:bg-[#E57BA3] sm:block" />
 
-              <p className="max-w-xl text-sm leading-7 text-zinc-500 sm:text-base dark:text-zinc-400">
-                Applications, systems, experiments, and interactive
-                experiences built while exploring development, data,
-                and problem solving.
+              <p className="max-w-xl text-sm leading-7 text-[#6B6268] dark:text-zinc-400 sm:text-base">
+                Web applications, interactive systems, and digital experiences
+                built while exploring development and real-world problem
+                solving.
               </p>
             </div>
 
@@ -134,16 +112,8 @@ function ProjectsHero({ projectCount = 0 }) {
                 number={String(projectCount).padStart(2, "0")}
                 label="Projects"
               />
-
-              <MiniStat
-                number="03"
-                label="Focus Areas"
-              />
-
-              <MiniStat
-                number="∞"
-                label="Ideas"
-              />
+              <MiniStat number="01" label="Focus Area" />
+              <MiniStat number="∞" label="Ideas" />
             </div>
           </motion.div>
 
@@ -151,74 +121,38 @@ function ProjectsHero({ projectCount = 0 }) {
           <motion.div
             initial={{ opacity: 0, x: 30, rotate: 2 }}
             animate={{ opacity: 1, x: 0, rotate: 0 }}
-            transition={{
-              delay: 0.25,
-              duration: 0.7,
-            }}
-            whileHover={{
-              y: -6,
-              rotate: -1,
-            }}
-            className="
-  hidden
-  overflow-hidden
-  rounded-[2rem]
-  border
-  border-zinc-200/80
-  bg-white/80
-  p-5
-  shadow-[0_20px_60px_rgba(0,0,0,0.06)]
-  backdrop-blur-xl
-  transition-all
-  lg:block
-  dark:border-zinc-800
-  dark:bg-zinc-900/80
-  dark:shadow-[0_20px_60px_rgba(0,0,0,0.25)]
-"
+            transition={{ delay: 0.25, duration: 0.7 }}
+            whileHover={{ y: -6, rotate: -1 }}
+            className="hidden overflow-hidden rounded-[2rem] border border-[#EBC9D7]/80 bg-white/85 p-5 shadow-[0_20px_60px_rgba(45,37,48,0.06)] backdrop-blur-xl transition-all dark:border-[#2A242D] dark:bg-[#171419]/85 dark:shadow-[0_20px_60px_rgba(0,0,0,0.3)] lg:block"
           >
             {/* Card Header */}
             <div className="flex items-center justify-between">
-              <span className="text-[9px] font-black uppercase tracking-[0.2em] text-zinc-400">
-                Focus Areas
+              <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#6B6268] dark:text-zinc-400">
+                Focus Area
               </span>
 
-              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#C85C88]" />
             </div>
 
-            {/* Focus Items */}
-            <div className="mt-6 space-y-4">
+            {/* Focus Item */}
+            <div className="mt-6 space-y-3">
               <FocusItem
                 icon={<FaCode />}
                 label="Web Development"
-                color="text-violet-500"
-              />
-
-              <FocusItem
-                icon={<FaDatabase />}
-                label="Data & Analysis"
-                color="text-cyan-500"
-              />
-
-              <FocusItem
-                icon={<FaMobileAlt />}
-                label="Mobile & Game"
-                color="text-fuchsia-500"
+                color="text-[#9F3F67] dark:text-[#E57BA3]"
               />
             </div>
 
             {/* Bottom */}
-            <div className="mt-6 flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-zinc-800">
-              <span className="text-[8px] font-bold uppercase tracking-widest text-zinc-400">
+            <div className="mt-6 flex items-center justify-between border-t border-[#EBC9D7]/60 pt-4 dark:border-[#2A242D]">
+              <span className="text-[8px] font-bold uppercase tracking-widest text-[#6B6268] dark:text-zinc-400">
                 Explore Projects
               </span>
 
               <motion.div
                 animate={{ y: [0, 4, 0] }}
-                transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                }}
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950"
+                transition={{ duration: 1.5, repeat: Infinity }}
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-[#2D2530] text-white dark:bg-[#E57BA3] dark:text-[#0E0C0F]"
               >
                 <FaArrowDown className="text-[9px]" />
               </motion.div>
@@ -236,12 +170,12 @@ function ProjectsHero({ projectCount = 0 }) {
 
 function MiniStat({ number, label }) {
   return (
-    <div className="flex items-center gap-2 rounded-full border border-zinc-200 bg-white/70 px-3 py-2 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/70">
-      <span className="text-xs font-black text-zinc-950 dark:text-white">
+    <div className="flex items-center gap-2 rounded-full border border-[#EBC9D7] bg-white/80 px-3 py-2 backdrop-blur-md dark:border-[#3F3542] dark:bg-[#171419]/80">
+      <span className="text-xs font-black text-[#2D2530] dark:text-white">
         {number}
       </span>
 
-      <span className="text-[8px] font-black uppercase tracking-widest text-zinc-400">
+      <span className="text-[8px] font-black uppercase tracking-widest text-[#6B6268] dark:text-zinc-400">
         {label}
       </span>
     </div>
@@ -256,13 +190,11 @@ function FocusItem({ icon, label, color }) {
   return (
     <motion.div
       whileHover={{ x: 4 }}
-      className="flex items-center gap-3 rounded-xl p-2 transition hover:bg-zinc-50 dark:hover:bg-zinc-800/60"
+      className="flex items-center gap-3 rounded-xl p-2 transition hover:bg-[#FDF0F5]/70 dark:hover:bg-[#231B24]/70"
     >
-      <span className={`text-lg ${color}`}>
-        {icon}
-      </span>
+      <span className={`text-lg ${color}`}>{icon}</span>
 
-      <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+      <span className="text-xs font-bold text-[#2D2530] dark:text-zinc-200">
         {label}
       </span>
     </motion.div>

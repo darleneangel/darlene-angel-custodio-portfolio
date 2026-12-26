@@ -2,13 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import {
-  FaCode,
-  FaDatabase,
-  FaMobileAlt,
-  FaLayerGroup,
-  FaArrowDown,
-} from "react-icons/fa";
+import { FaCode, FaLayerGroup, FaArrowDown } from "react-icons/fa";
 
 import { projectsData } from "../data/projectsData";
 
@@ -68,15 +62,14 @@ export function ProjectsHero({ projectCount = 0 }) {
             </h1>
 
             <p className="mt-8 max-w-2xl text-lg leading-8 text-[#6B6268] dark:text-zinc-400">
-              A collection of web applications, mobile systems, analytical
-              solutions, and interactive experiments created to solve real
-              problems through technology.
+              A collection of web applications and interactive systems created
+              to solve real problems through technology.
             </p>
 
             {/* Stat Pills */}
             <div className="mt-8 flex flex-wrap gap-3">
               <StatPill number={count} label="Projects" />
-              <StatPill number="03" label="Domains" />
+              <StatPill number="01" label="Focus" />
               <StatPill number="∞" label="Possibilities" />
             </div>
           </motion.div>
@@ -101,7 +94,7 @@ export function ProjectsHero({ projectCount = 0 }) {
                       What I build
                     </p>
                     <p className="text-sm font-black text-[#2D2530] dark:text-white">
-                      Across different domains
+                      Focused on the web
                     </p>
                   </div>
                 </div>
@@ -115,18 +108,6 @@ export function ProjectsHero({ projectCount = 0 }) {
                   number="01"
                   title="Web Development"
                   text="Interfaces & systems"
-                />
-                <FocusItem
-                  icon={<FaDatabase />}
-                  number="02"
-                  title="Data & Analysis"
-                  text="Workflows & insights"
-                />
-                <FocusItem
-                  icon={<FaMobileAlt />}
-                  number="03"
-                  title="Mobile & Interactive"
-                  text="Apps & game prototypes"
                 />
               </div>
 
@@ -192,8 +173,8 @@ export default function Projects() {
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === "All") return projectsData;
-    return projectsData.filter(
-      (p) => p.category.toLowerCase() === activeFilter.toLowerCase()
+    return projectsData.filter((p) =>
+      p.category.toLowerCase().includes("web")
     );
   }, [activeFilter]);
 

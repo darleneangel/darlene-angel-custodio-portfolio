@@ -19,6 +19,9 @@ import QuickContact from "../components/home/QuickContact";
 
 import { stats } from "../data/homeData";
 
+const GMAIL_URL =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=angel.lustre2005@gmail.com&su=Portfolio%20Inquiry";
+
 const heroContainerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -139,8 +142,10 @@ function Home() {
               </a>
 
               <a
-                href="mailto:angel.lustre2005@gmail.com"
-                aria-label="Send Email"
+                href={GMAIL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Send Email via Gmail"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-[#EBC9D7] bg-white text-[#2D2530] transition duration-300 hover:border-[#9F3F67] hover:bg-[#9F3F67] hover:text-white dark:border-[#3F3542] dark:bg-[#171419] dark:text-zinc-300 dark:hover:border-[#E57BA3] dark:hover:bg-[#E57BA3] dark:hover:text-[#0E0C0F]"
               >
                 <HiMail className="text-base" />

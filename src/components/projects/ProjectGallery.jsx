@@ -19,13 +19,13 @@ export default function ProjectGallery({ images = [], title = "Project" }) {
   };
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full space-y-3">
       {/* MAIN DISPLAY IMAGE */}
-      <div className="group relative aspect-video w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="group relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl border border-[#EBC9D7]/80 bg-[#FDF0F5] p-2 dark:border-[#2A242D] dark:bg-[#0E0C0F]">
         <img
           src={images[activeImageIndex]}
           alt={`${title} preview ${activeImageIndex + 1}`}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.02]"
         />
 
         {/* CONTROLS OVERLAY */}
@@ -33,46 +33,55 @@ export default function ProjectGallery({ images = [], title = "Project" }) {
           {images.length > 1 ? (
             <>
               <button
+                type="button"
                 onClick={handlePrev}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition-transform hover:scale-110"
+                aria-label="Previous image"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2D2530]/80 text-white backdrop-blur-md transition hover:scale-110 hover:bg-[#9F3F67] dark:bg-[#0E0C0F]/80 dark:hover:bg-[#E57BA3] dark:hover:text-[#0E0C0F]"
               >
-                <FaChevronLeft className="text-sm" />
+                <FaChevronLeft className="text-xs" />
               </button>
               <button
+                type="button"
                 onClick={handleNext}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition-transform hover:scale-110"
+                aria-label="Next image"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2D2530]/80 text-white backdrop-blur-md transition hover:scale-110 hover:bg-[#9F3F67] dark:bg-[#0E0C0F]/80 dark:hover:bg-[#E57BA3] dark:hover:text-[#0E0C0F]"
               >
-                <FaChevronRight className="text-sm" />
+                <FaChevronRight className="text-xs" />
               </button>
             </>
-          ) : <div />}
+          ) : (
+            <div />
+          )}
 
           <button
+            type="button"
             onClick={() => setIsFullscreen(true)}
-            className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition-transform hover:scale-110"
+            aria-label="Expand image"
+            className="absolute bottom-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#2D2530]/80 text-white backdrop-blur-md transition hover:scale-110 hover:bg-[#9F3F67] dark:bg-[#0E0C0F]/80 dark:hover:bg-[#E57BA3] dark:hover:text-[#0E0C0F]"
           >
-            <FaExpand className="text-sm" />
+            <FaExpand className="text-xs" />
           </button>
         </div>
       </div>
 
       {/* THUMBNAIL TRACK */}
       {images.length > 1 && (
-        <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none">
+        <div className="flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-none">
           {images.map((img, idx) => (
             <button
+              type="button"
               key={idx}
               onClick={() => setActiveImageIndex(idx)}
-              className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border-2 transition-all ${
+              className={`relative h-14 w-24 shrink-0 overflow-hidden rounded-xl border-2 bg-[#FDF0F5] transition-all dark:bg-[#171419] ${
                 activeImageIndex === idx
-                  ? "border-violet-500 scale-105"
-                  : "border-transparent opacity-60 hover:opacity-100"
+                  ? "scale-105 border-[#9F3F67] shadow-sm dark:border-[#E57BA3]"
+                  : "border-[#EBC9D7]/60 opacity-60 hover:opacity-100 dark:border-[#2A242D]"
               }`}
             >
               <img
                 src={img}
                 alt={`Thumbnail ${idx + 1}`}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain p-0.5"
               />
             </button>
           ))}
@@ -86,12 +95,14 @@ export default function ProjectGallery({ images = [], title = "Project" }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0E0C0F]/90 p-4 backdrop-blur-md"
             onClick={() => setIsFullscreen(false)}
           >
             <button
+              type="button"
               onClick={() => setIsFullscreen(false)}
-              className="absolute top-6 right-6 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+              aria-label="Close fullscreen preview"
+              className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#9F3F67] dark:hover:bg-[#E57BA3] dark:hover:text-[#0E0C0F]"
             >
               <FaXmark className="text-lg" />
             </button>

@@ -1,3 +1,5 @@
+// src/components/projects/ProjectFeatures.jsx
+
 import { motion } from "framer-motion";
 import { FaCheckCircle } from "react-icons/fa";
 
@@ -10,24 +12,25 @@ function ProjectFeatures({ project }) {
   }
 
   return (
-    <section className="px-5 py-12 sm:px-8 lg:px-12">
+    <section className="px-5 py-10 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
-        <div className="mb-10 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-            <span className="text-fuchsia-500">✦</span>
+        <div className="mb-8 max-w-2xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#EBC9D7] bg-[#FDF0F5] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#9F3F67] dark:border-[#3F3542] dark:bg-[#1A151C] dark:text-[#E57BA3]">
+            <span>✦</span>
             Capabilities
           </div>
-          <h2 className="mt-3 text-2xl font-black tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
+          <h2 className="mt-3 text-2xl font-black tracking-tight text-[#2D2530] dark:text-[#F7F3F5] sm:text-3xl">
             Key Features
           </h2>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-            Core functionality and key mechanics included in {project.title || "this project"}.
+          <p className="mt-2 text-sm text-[#6B6268] dark:text-zinc-400">
+            Core functionality and key mechanics included in{" "}
+            {project.title || "this project"}.
           </p>
         </div>
 
         {/* Features Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featuresList.map((feature, index) => {
             const isString = typeof feature === "string";
             const title = isString ? feature : feature.title;
@@ -36,39 +39,39 @@ function ProjectFeatures({ project }) {
             return (
               <motion.div
                 key={title || index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
+                transition={{ duration: 0.4, delay: index * 0.06 }}
                 whileHover={{ y: -4 }}
-                className="group relative flex flex-col justify-between rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm transition-all duration-300 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900/80 dark:hover:border-zinc-700"
+                className="group relative flex flex-col justify-between rounded-2xl border border-[#EBC9D7]/80 bg-white p-5 shadow-sm transition-all duration-300 hover:border-[#9F3F67]/50 hover:shadow-md hover:shadow-[#2D2530]/5 dark:border-[#2A242D] dark:bg-[#171419]/80 dark:hover:border-[#E57BA3]/40"
               >
                 <div>
                   {/* Feature Index & Icon */}
                   <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-100 text-lg text-zinc-800 transition-colors duration-300 group-hover:bg-fuchsia-500 group-hover:text-white dark:bg-zinc-800 dark:text-zinc-200 dark:group-hover:bg-fuchsia-500 dark:group-hover:text-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FDF0F5] text-base text-[#9F3F67] transition-colors duration-300 group-hover:bg-[#9F3F67] group-hover:text-white dark:bg-[#231B24] dark:text-[#E57BA3] dark:group-hover:bg-[#E57BA3] dark:group-hover:text-[#0E0C0F]">
                       <FaCheckCircle />
                     </div>
-                    <span className="text-[10px] font-black uppercase tracking-widest text-zinc-300 dark:text-zinc-700">
+                    <span className="font-serif text-lg italic text-[#EBC9D7] dark:text-[#3F3542]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 
                   {/* Feature Title */}
-                  <h3 className="mt-6 text-base font-black text-zinc-900 dark:text-zinc-100">
+                  <h3 className="mt-4 text-sm font-black text-[#2D2530] dark:text-[#F7F3F5]">
                     {title}
                   </h3>
 
                   {/* Optional Description if object format is passed */}
                   {description && (
-                    <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#6B6268] dark:text-zinc-400">
                       {description}
                     </p>
                   )}
                 </div>
 
                 {/* Accent Line */}
-                <div className="mt-6 h-1 w-8 rounded-full bg-zinc-200 transition-all duration-300 group-hover:w-full group-hover:bg-fuchsia-500 dark:bg-zinc-800" />
+                <div className="mt-4 h-1 w-8 rounded-full bg-[#EBC9D7] transition-all duration-300 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-[#9F3F67] group-hover:to-[#C85C88] dark:bg-[#2A242D] dark:group-hover:from-[#E57BA3] dark:group-hover:to-[#C85C88]" />
               </motion.div>
             );
           })}
